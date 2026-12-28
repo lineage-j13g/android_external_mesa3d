@@ -77,6 +77,7 @@ LOCAL_CFLAGS += \
 	-DMAJOR_IN_SYSMACROS \
 	-DVK_USE_PLATFORM_ANDROID_KHR \
 	-fvisibility=hidden \
+	-O2 \
 	-fno-math-errno \
 	-fno-trapping-math \
 	-Wno-sign-compare
