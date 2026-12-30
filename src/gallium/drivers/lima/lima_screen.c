@@ -324,6 +324,16 @@ lima_screen_is_format_supported(struct pipe_screen *pscreen,
       if (!lima_format_pixel_supported(format))
          return false;
 
+#ifdef ANDROID
+      /* Without these there is no EXT_texture_rg, like in ARM's driver for
+       * this GPU. Browsers then upload the pictures of their own video
+       * decoders as luminance instead of going through R8 textures, which is
+       * the likely reason for green videos on a Mali-400 MP2.
+       */
+      if (format == PIPE_FORMAT_R8_UNORM || format == PIPE_FORMAT_R8G8_UNORM)
+         return false;
+#endif
+
       /* multisample unsupported with half float target */
       if (sample_count > 1 && util_format_is_float(format))
          return false;
